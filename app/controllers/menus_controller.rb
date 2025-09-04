@@ -1,4 +1,6 @@
 class MenusController < ApplicationController
+  skip_before_action :verify_authenticity_token, only: [:create]
+
   before_action :set_menu, only: %i[ show update destroy ]
 
   # GET /menus
